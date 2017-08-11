@@ -3,7 +3,7 @@
 - https://bsdmag.org/understanding_unikernels/
 - [Unikernels book](http://www.oreilly.com/webops-perf/free/unikernels.csp)
 
-- [Rump kernels repo]()
+- [Rump kernels repos](https://github.com/rumpkernel/rumprun), (https://github.com/rumpkernel/rumprun-packages)
 - [Antti's book](http://book.rumpkernel.org/)
 - [Tutorials](https://github.com/rumpkernel/wiki/wiki/Tutorial) - especialmente prestar atención al tutorial de static website
 
