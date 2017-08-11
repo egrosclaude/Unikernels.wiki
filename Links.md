@@ -1,0 +1,10 @@
+# Links
+
+- https://bsdmag.org/understanding_unikernels/
+- [Unikernels book](http://www.oreilly.com/webops-perf/free/unikernels.csp)
+
+- [Rump kernels repo]()
+- [Antti's book](http://book.rumpkernel.org/)
+- [Tutorials](https://github.com/rumpkernel/wiki/wiki/Tutorial) - especialmente prestar atención al tutorial de static website
+
+- [nanomsg](https://github.com/rumpkernel/rumprun-packages/tree/master/nanomsg), http://nanomsg.org/index.html
