@@ -8,3 +8,4 @@
 - [Tutorials](https://github.com/rumpkernel/wiki/wiki/Tutorial) - especialmente prestar atención al tutorial de static website
 
 - [nanomsg](https://github.com/rumpkernel/rumprun-packages/tree/master/nanomsg), http://nanomsg.org/index.html
+- [Especificación de multiboot](https://www.gnu.org/software/grub/manual/multiboot/multiboot.html)
