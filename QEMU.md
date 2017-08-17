@@ -15,3 +15,6 @@ vendor 8086 product 7010 (IDE mass storage, interface 0x80) at pci0 dev 1 functi
 vendor 8086 product 7113 (miscellaneous bridge, revision 0x03) at pci0 dev 1 function 3 not configured
 vendor 8086 product 00b8 (VGA display) at pci0 dev 2 function 0 not configured
 ```
+
+Las salidas anteriores no cambian fundamentalmente reemplazando hw_virtio por hw_generic en el bake.
+
