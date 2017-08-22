@@ -174,3 +174,52 @@ Completed in 331 milliseconds
 ```
 - Setean `ub_usedma = false` los fuentes motg.c y ugenhc.c
 
+## Del libro de Antti
+
+>3.10
+
+>Hardware Devices: A Case of USB
+
+>A general purpose OS kernel USB driver stack may choose to export USB device
+access to userspace via the USB generic driver, or ugen. After ugen attaches to
+a USB bus node, it provides access to the attached hardware (i.e. not the entire
+USB bus) from userspace via the /dev/ugen<n> device nodes and read/write/ioctl
+calls. Providing access via a device node means that any entity on the host with
+the appropriate privileges to access the device node may communicate with the137
+hardware without having full access to the device registers. A key point is that
+the USB protocol offered by ugen is essentially unchanged from the USB hardware
+protocol. This protocol compatibility allows preexisting kernel drivers to use ugen
+without protocol translation.
+
+>At the root of the USB bus topology is a USB host controller. It controls all traffic
+on the USB bus. All device access on the bus is done through the host controller
+using an interface called USBDI, or USB Driver Interface. The role of the host
+controller, along with ugen, is a detail which makes USB especially suitable for
+userspace drivers: we need to implement a host controller which maps USBDI to
+the ugen device node instead of having to care about all bus details.
+
+>We implemented a host controller called ugenhc. When the kernel’s device autocon-
+figuration subsystem calls the ugenhc driver to probe the device, the ugenhc driver
+tries to open /dev/ugen on the host. If the open is successful, the host kernel has
+attached a device to the respective ugen instance and ugenhc can return a successful
+match. Next, the ugenhc driver is attached in the rump kernel, along with a USB
+bus and a USB root hub. The root hub driver explores the bus to see which devices
+are connected to it, causing the probes to be delivered first to ugenhc and through
+/dev/ugen to the host kernel and finally to the actual hardware. The device driver
+instance can be used from the rump kernel just like any other device driver, e.g.
+USB network interfaces can be used by the networking stack to shuffle packets.
+
+>3.10.1
+
+>Conclusions of the USB Approach
+
+>The USB approach is not recommended for hooking device drivers to rump kernels.
+To implement ugenhc, support for the USB protocol stack must already exist on the
+host. Even though USB is supported by many hosts, the current implementation
+of ugenhc is still NetBSD-specific. Furthermore, we found that though in theory138
+access through /dev/ugen is safe, during development we were able to tickle the
+host’s USB protocol stack in surprising ways causing host kernel panics. Supposedly,
+this instability is caused by the compound effect of both the USB protocol stack
+implementation being huge, and accessing it via /dev/ugen not being the frequently
+exercised access path.
+
