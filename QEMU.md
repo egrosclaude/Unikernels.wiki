@@ -173,6 +173,12 @@ sl811hs.c
 Completed in 331 milliseconds 
 ```
 - Setean `ub_usedma = false` los fuentes motg.c y ugenhc.c
+- De https://nxr.netbsd.org/xref/src/sys/rump/dev/lib/libugenhc/ugenhc.c:
+```/*
+     59  * This rump driver attaches ugen as a kernel usb host controller.
+     60  * It's still somewhat under the hammer ....
+     61  */
+``` 
 
 ## Del libro de Antti
 
