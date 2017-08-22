@@ -185,7 +185,7 @@ access to userspace via the USB generic driver, or ugen. After ugen attaches to
 a USB bus node, it provides access to the attached hardware (i.e. not the entire
 USB bus) from userspace via the /dev/ugen<n> device nodes and read/write/ioctl
 calls. Providing access via a device node means that any entity on the host with
-the appropriate privileges to access the device node may communicate with the137
+the appropriate privileges to access the device node may communicate with the 
 hardware without having full access to the device registers. A key point is that
 the USB protocol offered by ugen is essentially unchanged from the USB hardware
 protocol. This protocol compatibility allows preexisting kernel drivers to use ugen
@@ -216,7 +216,7 @@ USB network interfaces can be used by the networking stack to shuffle packets.
 >The USB approach is not recommended for hooking device drivers to rump kernels.
 To implement ugenhc, support for the USB protocol stack must already exist on the
 host. Even though USB is supported by many hosts, the current implementation
-of ugenhc is still NetBSD-specific. Furthermore, we found that though in theory138
+of ugenhc is still NetBSD-specific. Furthermore, we found that though in theory 
 access through /dev/ugen is safe, during development we were able to tickle the
 host’s USB protocol stack in surprising ways causing host kernel panics. Supposedly,
 this instability is caused by the compound effect of both the USB protocol stack
