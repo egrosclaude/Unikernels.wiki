@@ -172,3 +172,5 @@ sl811hs.c
 
 Completed in 331 milliseconds 
 ```
+- Setean `ub_usedma = false` los fuentes motg.c y ugenhc.c
+
