@@ -121,27 +121,54 @@ https://nxr.netbsd.org/xref/src/sys/dev/usb/usbdivar.h#248
 https://nxr.netbsd.org/search?q=ub_usedma&project=src&defs=&refs=&path=&hist=
 
 ```
-    Searched full:ub_usedma (Results 1 - 11 of 11) sorted by relevancy
-  /src/sys/dev/usb/ -
-usbdi.c 	400 if (bus->ub_usedma) {
+Searched full:ub_usedma (Results 1 - 11 of 11) sorted by relevancy
+
+   /src/sys/dev/usb/ -
+----
+usbdi.c 	
+400 if (bus->ub_usedma) {
 413 KASSERT(xfer->ux_bus->ub_usedma == false);
 434 if (bus->ub_usedma) {
 441 KASSERT(xfer->ux_bus->ub_usedma == false);
-usbdivar.h 	161 bool	ub_usedma;	/* Does this HC support DMA */ member in struct:usbd_bus 
-xhci.c 	910 sc->sc_bus.ub_usedma = true;
+
+usbdivar.h 	
+161 bool	ub_usedma;	/* Does this HC support DMA */ member in struct:usbd_bus 
+
+xhci.c 	
+910 sc->sc_bus.ub_usedma = true;
 916 sc->sc_bus2.ub_usedma = true;
-motg.c 	475 sc->sc_bus.ub_usedma = false;
-ohci.c 	817 sc->sc_bus.ub_usedma = true;
-uhci.c 	582 sc->sc_bus.ub_usedma = true;
-ehci.c 	482 sc->sc_bus.ub_usedma = true;
+
+motg.c 	
+475 sc->sc_bus.ub_usedma = false;
+
+ohci.c 	
+817 sc->sc_bus.ub_usedma = true;
+
+uhci.c 	
+582 sc->sc_bus.ub_usedma = true;
+
+ehci.c 	
+482 sc->sc_bus.ub_usedma = true;
+
   /src/sys/rump/dev/lib/libugenhc/ -
-ugenhc.c 	957 sc->sc_bus.ub_usedma = false;
+----
+ugenhc.c 	
+957 sc->sc_bus.ub_usedma = false;
+
   /src/sys/external/bsd/dwc2/ -
-dwc2.c 	1264 sc->sc_bus.ub_usedma = true;
+----
+dwc2.c 	
+1264 sc->sc_bus.ub_usedma = true;
+
   /src/sys/arch/mips/adm5120/dev/ -
-ahci.c 	264 sc->sc_bus.ub_usedma = true;
+----
+ahci.c 	
+264 sc->sc_bus.ub_usedma = true;
+
   /src/sys/dev/ic/ -
-sl811hs.c 	1260 sc->sc_bus.ub_usedma = false;
+----
+sl811hs.c 	
+1260 sc->sc_bus.ub_usedma = false;
 
 Completed in 331 milliseconds 
 ```
