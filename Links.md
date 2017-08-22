@@ -11,3 +11,6 @@
 - [Let's write a kernel](http://arjunsreedharan.org/post/82710718100/kernel-101-lets-write-a-kernel)
 - [Especificación de multiboot](https://www.gnu.org/software/grub/manual/multiboot/multiboot.html)
 - [Linux Kernel Library](https://lwn.net/Articles/662953/) - Este proyecto va orientándose a algo parecido al Rump
+
+- Cross-reference de NetBSD
+  https://nxr.netbsd.org/xref/src/sys/rump/Makefile.rump
