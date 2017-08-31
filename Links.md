@@ -1,11 +1,14 @@
+## Referencias fundamentales
+- [Antti's book](http://book.rumpkernel.org/)
+- [Tutorials](https://github.com/rumpkernel/wiki/wiki/Tutorial) - especialmente prestar atención al tutorial de static website
+
+## Otras
 -  Unikernels
     - https://bsdmag.org/understanding_unikernels/
     - [Unikernels book](http://www.oreilly.com/webops-perf/free/unikernels.csp)
 
 - Rump kernels repos
     - https://github.com/rumpkernel/rumprun, https://github.com/rumpkernel/rumprun-packages
-- [Antti's book](http://book.rumpkernel.org/)
-- [Tutorials](https://github.com/rumpkernel/wiki/wiki/Tutorial) - especialmente prestar atención al tutorial de static website
 
 - [nanomsg](https://github.com/rumpkernel/rumprun-packages/tree/master/nanomsg), http://nanomsg.org/index.html
 - [Let's write a kernel](http://arjunsreedharan.org/post/82710718100/kernel-101-lets-write-a-kernel)
