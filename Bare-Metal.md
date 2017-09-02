@@ -1,4 +1,4 @@
-[desde PC](https://youtu.be/ZIIXVaTovck)
+[Video baremetal en PC](https://youtu.be/ZIIXVaTovck)
 
 1- Tener la aplicacion ya crosscompilada (por ejemplo bin/nginx)
 
