@@ -91,7 +91,7 @@ El pendrive ha sido localizado como /dev/sdc. Se graba la imagen con
 ```
 sudo dd bs=4M if=multiboot.iso of=/dev/sdc
 ```
-![](https://github.com/egrosclaude/Unikernels/Screenshot_vm1_2017-09-07_09:55:45.png)
+![](https://github.com/egrosclaude/Unikernels/raw/master/Screenshot_vm1_2017-09-07_09:55:45.png)
 
 ## Escritura
 Si la aplicación necesitara escribir podría acceder a /tmp/, que
