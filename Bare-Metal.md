@@ -91,9 +91,10 @@ El pendrive ha sido localizado como /dev/sdc. Se graba la imagen con
 ```
 sudo dd bs=4M if=multiboot.iso of=/dev/sdc
 ```
+![](Unikernels/Screenshot_vm1_2017-09-07_09:55:45.png)
 
-##
-6- Si la aplicación necesitara escribir podría acceder a /tmp/, que
+## Escritura
+Si la aplicación necesitara escribir podría acceder a /tmp/, que
 seguramente es de lectura y escritura (en RAM). El FS en RAM que se
 genera en el paso 2- es unicamente de lectura (verificar).
 
