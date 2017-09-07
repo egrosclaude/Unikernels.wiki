@@ -24,7 +24,7 @@ main() {
 }
 ```
 ## Creación del file system
-El directorio data/ contiene los archivos para que la aplicación lea. El script x86_64-rumprun-netbsd-cookfs crea un ELF conteniendo el file system con raíz en data/.
+El directorio data/ contiene los archivos para que la aplicación lea. El script x86_64-rumprun-netbsd-cookfs crea un ELF (que llamamos s0.fs) conteniendo el file system con raíz en data/.
 ```
     mkdir -p images/data
     echo "Hola, mundo de los unikernels!" > images/data/hello.txt
