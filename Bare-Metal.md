@@ -1,7 +1,7 @@
 
 Demostramos la creación de un unikernel capaz de ser ejecutado sobre bare metal. La aplicación lee un archivo de un file system incluido en el unikernel.
 
-## Prerequisitos
+## Requisitos previos
 Tener instalado un toolchain de rumprun. Esto se desarrolla en el [tutorial correspondiente](https://github.com/rumpkernel/wiki/wiki/Tutorial%3A-Building-Rumprun-Unikernels). Sintéticamente los pasos son:
 ```
 $ git clone http://repo.rumpkernel.org/rumprun
