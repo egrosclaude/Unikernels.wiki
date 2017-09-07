@@ -47,7 +47,7 @@ rumprun-bake \
           -m 'remove -lrumpdev_hdaudio_hdafg' \
           -m 'remove -lrumpdev_pci_ohci' \
           -m 'remove -lrumpdev_pci_usbhc' \
-          -m "add images/s0.fs" \
+          -m 'add images/s0.fs' \
           hw_generic kernel.bin hello
 ```
 Aquí se quitan del rump kernel varios drivers, como el de audio y el de USB, porque en el hw real traen problemas. Se agrega el file system creado anteriormente. La imagen contiene la aplicación hello anteriormente cross-compilada y todo el conjunto se llama kernel.bin.
