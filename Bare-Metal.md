@@ -75,10 +75,24 @@ grub-mkrescue -o multiboot.iso iso/
 
 ## Grabación de la imagen en medio booteable
 ```
-lsblk
-dd if=multiboot.iso of=/dev/sdc  # /dev/sdc tiene que ser el pendrive obvio
+$ lsblk
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+sda      8:0    0  74.5G  0 disk 
+├─sda1   8:1    0   3.9G  0 part [SWAP]
+└─sda2   8:2    0  70.6G  0 part /
+sdb      8:16   0 931.5G  0 disk 
+├─sdb1   8:17   0   100M  0 part 
+└─sdb2   8:18   0 931.4G  0 part 
+sdc      8:32   1   7.2G  0 disk 
+└─sdc1   8:33   1   7.2G  0 part /media/oso/USB Stick
+sr0     11:0    1  1024M  0 rom 
+```
+El pendrive ha sido localizado como /dev/sdc. Se graba la imagen con 
+```
+sudo dd bs=4M if=multiboot.iso of=/dev/sdc
 ```
 
+##
 6- Si la aplicación necesitara escribir podría acceder a /tmp/, que
 seguramente es de lectura y escritura (en RAM). El FS en RAM que se
 genera en el paso 2- es unicamente de lectura (verificar).
