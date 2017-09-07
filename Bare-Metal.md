@@ -1,6 +1,15 @@
-[Video baremetal en PC](https://youtu.be/ZIIXVaTovck)
 
 Demostramos la creación de un unikernel capaz de ser ejecutado sobre bare metal. La aplicación lee un archivo de un file system incluido en el unikernel.
+
+## Prerequisitos
+Tener instalado un toolchain de rumprun. Esto se desarrolla en el [tutorial correspondiente](https://github.com/rumpkernel/wiki/wiki/Tutorial%3A-Building-Rumprun-Unikernels). Sintéticamente los pasos son:
+```
+$ git clone http://repo.rumpkernel.org/rumprun
+$ cd rumprun
+$ git submodule update --init
+$ CC=cc ./build-rr.sh hw
+$ export PATH="${PATH}:$(pwd)/rumprun/bin"
+```
 
 ## Aplicación
 ```
@@ -92,6 +101,8 @@ El pendrive ha sido localizado como /dev/sdc. Se graba la imagen con
 sudo dd bs=4M if=multiboot.iso of=/dev/sdc
 ```
 ![](https://github.com/egrosclaude/Unikernels/raw/master/Screenshot_vm1_2017-09-07_09:55:45.png)
+## Video
+https://youtu.be/ZIIXVaTovck
 
 ## Escritura
 Si la aplicación necesitara escribir podría acceder a /tmp/, que seguramente es de lectura y escritura (en RAM). El file system en RAM que se genera es únicamente de lectura (verificar).
