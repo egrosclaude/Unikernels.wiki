@@ -33,7 +33,7 @@ main() {
 }
 ```
 ## Creación del file system
-El directorio data/ contiene los archivos para que la aplicación lea. El script x86_64-rumprun-netbsd-cookfs crea un ELF (que llamamos s0.fs) conteniendo el file system con raíz en data/.
+El directorio data/ contiene los archivos para que la aplicación lea o escriba. El script x86_64-rumprun-netbsd-cookfs crea un ELF (que llamamos s0.fs) conteniendo el file system con raíz en data/.
 ```
     mkdir -p images/data
     echo "Hola, mundo de los unikernels!" > images/data/hello.txt
@@ -103,9 +103,6 @@ sudo dd bs=4M if=multiboot.iso of=/dev/sdc
 ![](https://github.com/egrosclaude/Unikernels/raw/master/Screenshot_vm1_2017-09-07_09:55:45.png)
 ## Video
 https://youtu.be/ZIIXVaTovck
-
-## Escritura
-Si la aplicación necesitara escribir podría acceder a /tmp/, que seguramente es de lectura y escritura (en RAM). El file system en RAM que se genera es únicamente de lectura (verificar).
 
 
 ## Drivers
