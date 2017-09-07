@@ -1,39 +1,60 @@
 [Video baremetal en PC](https://youtu.be/ZIIXVaTovck)
 
-1- Tener la aplicacion ya crosscompilada (por ejemplo bin/nginx)
+Demostramos la creación de un unikernel capaz de ser ejecutado sobre bare metal. La aplicación lee un archivo de un file system incluido en el unikernel.
 
-
-2- Creamos el FS que se anexa a la aplicacion y que estará en RAM:
+## Aplicación
 ```
+$ cat hello.c
+#include <stdio.h>
+#include <stdlib.h>
+char buf[100];
+main() {
+	FILE *fp;
+	if((fp = fopen("data/hello.txt","r")) == NULL) {
+		perror("Falló la apertura");
+		exit(1);
+	}
+	if(fread(buf, 1, 100, fp) < 0) {
+		perror("Falló la lectura");
+		exit(1);
+	}
+
+	printf("%s\n", buf);
+	exit(0);
+}
+```
+## Creación del file system
+El directorio data/ contiene los archivos para que la aplicación lea. El script x86_64-rumprun-netbsd-cookfs crea un ELF conteniendo el file system con raíz en data/.
+```
+    mkdir -p images/data
+    echo "Hola, mundo de los unikernels!" > images/data/hello.txt
     cd images/
-    x86_64-rumprun-netbsd-cookfs ../s0.fs  data/
+    x86_64-rumprun-netbsd-cookfs s0.fs  data/
 ```
-El data/ contiene los archivos que la aplicación leerá; y es montado
-por el unikernel automaticamente en /data/ al momento de ejecucion del
-unikernel (es decir, lo monta en un directorio cuyo nombre es el mismo
-que se utilizó como directorio base en el comando cookfs).
+Al tiempo de ejecución, el unikernel montará el file system en un directorio cuyo nombre es el mismo
+que se indicó en el comando cookfs.
 
-
-3- Creamos la imagen final (unikernel):
+## Cross-compilación de la aplicación
 ```
-    cd ..
-    rumprun-bake -m 'remove -lrumpdev_pci_hdaudio' \
-     -m 'remove -lrumpdev_hdaudio_hdafg' \
-     -m 'remove -lrumpdev_pci_ohci' \
-     -m 'remove -lrumpdev_pci_usbhc' \
-      -m "add s0.fs" hw_generic bin/nginx.bin bin/nginx
+x86_64-rumprun-netbsd-gcc hello.c -o hello
 ```
-En este ejemplo quitamos varios drivers, como el de audio y el del
-usb, porque en el hw real traen problemas. Ademas agregamos el FS
-creado en el paso 2.
 
-El archivo generado es bin/nginx.bin
-
-
-4- Creamos la iso con unicamente el kernel a bootear:
+## Creación de la imagen del unikernel
 ```
-mkdir -p iso/boot/grub/
-echo "
+cd ..
+rumprun-bake \
+          -m 'remove -lrumpdev_pci_hdaudio' \
+          -m 'remove -lrumpdev_hdaudio_hdafg' \
+          -m 'remove -lrumpdev_pci_ohci' \
+          -m 'remove -lrumpdev_pci_usbhc' \
+          -m "add images/s0.fs" \
+          hw_generic kernel.bin hello
+```
+Aquí se quitan del rump kernel varios drivers, como el de audio y el de USB, porque en el hw real traen problemas. Se agrega el file system creado anteriormente. La imagen contiene la aplicación hello anteriormente cross-compilada y todo el conjunto se llama kernel.bin.
+
+## Configuración de booteo
+```
+echo '
 set timeout=0
 set default=0
 
@@ -41,14 +62,20 @@ menuentry "unikernel" {
     multiboot /boot/kernel.bin
     boot
 }
-
-" > iso/boot/grub/grub.cfg
-    cp bin/nginx.bin iso/boot/kernel.bin
-    grub-mkrescue -o multiboot.iso iso/
+' > grub.cfg
 ```
 
-5- Creamos el pendrive booteable:
+## Creación de imagen iso booteable
 ```
+mkdir -p iso/boot/grub/
+cp grub.cfg iso/boot/grub/grub.cfg
+cp kernel.bin iso/boot/kernel.bin
+grub-mkrescue -o multiboot.iso iso/
+```
+
+## Grabación de la imagen en medio booteable
+```
+lsblk
 dd if=multiboot.iso of=/dev/sdc  # /dev/sdc tiene que ser el pendrive obvio
 ```
 
