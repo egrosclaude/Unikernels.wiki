@@ -94,53 +94,13 @@ sudo dd bs=4M if=multiboot.iso of=/dev/sdc
 ![](https://github.com/egrosclaude/Unikernels/raw/master/Screenshot_vm1_2017-09-07_09:55:45.png)
 
 ## Escritura
-Si la aplicación necesitara escribir podría acceder a /tmp/, que
-seguramente es de lectura y escritura (en RAM). El FS en RAM que se
-genera en el paso 2- es unicamente de lectura (verificar).
+Si la aplicación necesitara escribir podría acceder a /tmp/, que seguramente es de lectura y escritura (en RAM). El file system en RAM que se genera es únicamente de lectura (verificar).
 
 
 ## Drivers
 
-Listado de drivers. Utiles para recordar que sacar o poner:
 ```
-oso@gabi ~/Rump/rumprun/src-netbsd/sys/rump $
-../../../obj-amd64-hw/rumptools/rumpmake rumpdescribe | grep -v "===>"
-rump                     Rump kernel base
-rumpdev                  Rump kernel device faction
-rumpnet                  Rump kernel networking faction
-rumpvfs                  Rump kernel file system faction
-rumpdev_audio            Audio support (incl. /dev/audio and /dev/mixer)
-rumpdev_bpf              Berkeley Packet Filter
-rumpdev_cgd              Cryptographic disk driver (block device crypto layer)
-rumpdev_disk             Disk-like device support (used e.g. by file systems)
-rumpdev_dm               Device-mapper driver (for LVM)
-rumpdev_drvctl           /dev/drvctl driver
-rumpdev_fss              File system snapshot device
-rumpdev_md               Memory disk device driver
-rumpdev_netsmb           SMB protocol communicator (required by SMB/CIFS)
-rumpdev_pad              Pseudo Audio Device
-rumpdev_pud              Userspace character and block driver framework
-rumpdev_putter           User/kernel protocol transporter (for puffs and pud)
-rumpdev_raidframe        RAIDframe (software RAID)
-rumpdev_rnd              /dev/{,u}random
-rumpdev_scsipi           SCSI & ATAPI mid-layer
-rumpdev_sysmon           System monitoring and power management
-rumpdev_vnd              Present a regular file as a block device (/dev/vnd)
-rumpdev_wscons           Workstation console support
-rumpdev_opencrypto       OpenCrypto, incl. /dev/crypto
-rumpdev_ubt              USB BlueTooth driver
-rumpdev_ucom             USB serial driver
-rumpdev_ugenhc           USB host controller using /dev/ugen
-rumpdev_ulpt             USB printer driver
-rumpdev_umass            USB mass storage driver
-rumpdev_usb              USB support
-rumpdev_pci              PCI bus support
-rumpdev_pci_if_iwn       Intel wireless device driver
-rumpdev_pci_if_pcn       PCnet Ethernet device driver
-rumpdev_pci_if_wm        Intel GigE device driver
-rumpdev_pci_usbhc        PCI USB host controller driversoso@gabi
-~/Rump/rumprun/src-netbsd/sys/rump $
-../../../obj-amd64-hw/rumptools/rumpmake rumpdescribe | grep -v "===>"
+$ ../../../obj-amd64-hw/rumptools/rumpmake rumpdescribe | grep -v "===>"
 rump                     Rump kernel base
 rumpdev                  Rump kernel device faction
 rumpnet                  Rump kernel networking faction
@@ -175,7 +135,7 @@ rumpdev_pci_if_iwn       Intel wireless device driver
 rumpdev_pci_if_pcn       PCnet Ethernet device driver
 rumpdev_pci_if_wm        Intel GigE device driver
 rumpdev_pci_usbhc        PCI USB host controller
-driversrumpdev_pci_virtio       VirtIO bus support
+rumpdev_pci_virtio       VirtIO bus support
 rumpdev_virtio_if_vioif  VirtIO network interface driver
 rumpdev_virtio_ld        VirtIO block device driver
 rumpdev_virtio_viornd    VirtIO entropy driver
@@ -217,8 +177,8 @@ rumpvfs_aio              POSIX asynchronous I/O system calls
 rumpkern_crypto          Cryptographic routines
 rumpkern_sysproxy        Remote system call support (rump kernel as a server)
 rumpkern_tty             TTY/PTY support
-rumpkern_z               Data compressionrumpkern_sys_cygwin
-Cygwin system call translation
+rumpkern_z               Data compression
+rumpkern_sys_cygwin      Cygwin system call translation
 rumpkern_sys_linux       Linux system call translation
 rumpkern_sys_sunos       SunOS/Solarisa system call translation
 rumpkern_sljit           Stackless JIT compiler
