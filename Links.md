@@ -7,6 +7,7 @@
     - https://bsdmag.org/understanding_unikernels/
     - [Unikernels book](http://www.oreilly.com/webops-perf/free/unikernels.csp)
     - [Hermitcore](http://dl.acm.org/citation.cfm?id=2931093), http://www.hermitcore.org
+    - [Unikernels.org](https://devel.unikernel.org/t/welcome-to-the-unikernel-devel-board/8)
 
 - Rump kernels repos
     - https://github.com/rumpkernel/rumprun, https://github.com/rumpkernel/rumprun-packages
@@ -18,3 +19,7 @@
 
 - Cross-reference de NetBSD
   https://nxr.netbsd.org
+
+### Otros proyectos
+- [Monitors](https://www.usenix.org/sites/default/files/conference/protected-files/hotcloud16_slides_williams.pdf)
+- [ukvm](https://github.com/djwillia/solo5)
