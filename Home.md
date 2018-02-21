@@ -27,3 +27,4 @@ Explorando una línea de investigación para HPC3
 ### Otros proyectos
 - [Monitors](https://www.usenix.org/sites/default/files/conference/protected-files/hotcloud16_slides_williams.pdf)
 - [ukvm](https://github.com/djwillia/solo5)
+- [IncludeOS](https://github.com/hioa-cs/IncludeOS)
