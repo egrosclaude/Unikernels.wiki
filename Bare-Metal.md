@@ -43,6 +43,8 @@ El directorio data/ contiene los archivos para que la aplicación lea o escriba.
 Al tiempo de ejecución, el unikernel montará el file system en un directorio cuyo nombre es el mismo
 que se indicó en el comando cookfs.
 
+_Nota: el directorio images/data no debe estar vacío._
+
 ## Cross-compilación de la aplicación
 ```
 x86_64-rumprun-netbsd-gcc hello.c -o hello
