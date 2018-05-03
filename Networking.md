@@ -1,6 +1,6 @@
 Funciones de transporte se desplazan a espacio de usuario, impacto sobre performance via aumentos en cambio de contexto
 * QUIC
-* CUBIC, BBR
+* CUBIC, [BBR](https://blog.apnic.net/2017/05/09/bbr-new-kid-tcp-block/)
 * CoDel
 
 NPB para unikernel rumprun
