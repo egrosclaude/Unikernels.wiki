@@ -8,8 +8,8 @@ NPB para unikernel rumprun
 
 # [BBR](https://blog.apnic.net/2017/05/09/bbr-new-kid-tcp-block/)
 ## Reno
-- Fase de evitación de congestión, crece un MSS/RTT
-- Ante tres ACK repetidos retransmite y reduce throughput a la mitad 
+- En la fase de evitación de congestión la ventana crece un MSS/RTT
+- Ante tres ACK repetidos reduce throughput a la mitad 
 - Supone que capacidad de buffering del camino <= BW * delay del camino
    - Buffering mucho menor -> desperdicio de BW
    - Buffering mayor -> los buffers nunca se drenan
@@ -24,3 +24,8 @@ NPB para unikernel rumprun
 
 ![](https://blog.apnic.net/wp-content/uploads/2017/05/bbr-fig4-1.png)
 
+- Estado de colas: 1) vacía, sin delay por tiempo de ocupación; 2) a media ocupación, inestable; 3) llena, paquetes descartados.
+- Reno opera en 2, circulando entre ocupación x%-100%
+- CUBIC opera en 2, porcentajes más altos
+- Pero óptimo es frontera entre 1 y 2
+- Alcanzable por estudio del RTT
