@@ -21,3 +21,6 @@ NPB para unikernel rumprun
 - Ante cada RTT sin pérdida la ventana crece 1/2 de la diferencia del valor actual con el valor máximo anterior
 - La tasa de crecimiento por RTT está acotada por un valor fijo linearizando la curva durante los primeros momentos de crecimiento, después aplanando
 - Adaptación para redes con bajo RTT -> CUBIC
+
+![](https://blog.apnic.net/wp-content/uploads/2017/05/bbr-fig4-1.png)
+
